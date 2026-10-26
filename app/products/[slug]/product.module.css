@@ -189,6 +189,69 @@
   font: 400 20px/1.4 var(--serif, "Playfair Display", Georgia, serif);
 }
 
+.cartActions {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.addToBagButton {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 18px;
+  border: 1px solid var(--gold, #c4a15a);
+  background: var(--gold, #c4a15a);
+  color: var(--ink, #1b1916);
+  font-size: 10px;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.addToBagButton > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.addToBagButton:hover {
+  transform: translateY(-1px);
+  background: #d3b36f;
+}
+
+.cartStatus {
+  margin: 0;
+  color: var(--muted, #777168);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.viewBagLink {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--gold, #c4a15a);
+  color: var(--ink, #1b1916);
+  font-size: 10px;
+  transition: color .2s ease;
+}
+
+.viewBagLink:hover {
+  color: var(--gold-dark, #a47d38);
+}
+
+.addToBagButton:focus-visible,
+.viewBagLink:focus-visible {
+  outline: 2px solid var(--gold-dark, #a47d38);
+  outline-offset: 4px;
+}
+
 .detailsNote {
   padding: 25px 0 23px;
   border-bottom: 1px solid var(--line, #e7dfd2);

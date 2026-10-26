@@ -3,12 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import {
+  catalogueMainCategories,
   catalogueDataStatus,
   demoProducts,
+  getCatalogueSubcategories,
   getCategoryName,
   jewelleryCategories,
+  type CatalogueMainCategorySlug,
+  type CatalogueSubcategorySlug,
   type JewelleryCategorySlug,
 } from "@/lib/catalogue/products";
+import CategorySelects from "./category-selects";
 import styles from "./catalogue.module.css";
 
 export const metadata: Metadata = {
@@ -21,6 +26,8 @@ type SortOption = "featured" | "name-asc" | "name-desc" | "category";
 type JewelleryPageProps = {
   searchParams: Promise<{
     category?: string | string[];
+    mainCategory?: string | string[];
+    subcategory?: string | string[];
     q?: string | string[];
     sort?: string | string[];
   }>;
@@ -44,8 +51,19 @@ function isSortOption(value: string): value is SortOption {
 export default async function JewelleryPage({ searchParams }: JewelleryPageProps) {
   const params = await searchParams;
   const categoryParam = firstValue(params.category);
-  const category: JewelleryCategorySlug | "all" =
+  const requestedLegacyCategory: JewelleryCategorySlug | "all" =
     jewelleryCategories.find((item) => item.slug === categoryParam)?.slug ?? "all";
+  const mainCategoryParam = firstValue(params.mainCategory);
+  const mainCategory: CatalogueMainCategorySlug | "all" =
+    catalogueMainCategories.find((item) => item.slug === mainCategoryParam)?.slug ?? "all";
+  const availableSubcategories = getCatalogueSubcategories(mainCategory);
+  const subcategoryParam = firstValue(params.subcategory);
+  const subcategory: CatalogueSubcategorySlug | "all" =
+    availableSubcategories.find((item) => item.slug === subcategoryParam)?.slug ?? "all";
+  // The old `category` parameter remains supported for product-detail links,
+  // but is ignored when the hierarchical category filters are in use.
+  const category: JewelleryCategorySlug | "all" =
+    mainCategory === "all" && subcategory === "all" ? requestedLegacyCategory : "all";
   const searchQuery = firstValue(params.q).trim();
   const sortParam = firstValue(params.sort);
   const sortBy = isSortOption(sortParam) ? sortParam : "featured";
@@ -53,9 +71,11 @@ export default async function JewelleryPage({ searchParams }: JewelleryPageProps
   const searchTokens = searchQuery.toLowerCase().split(/\s+/).filter(Boolean);
   const displayedProducts = demoProducts.filter((product) => {
     const inCategory = category === "all" || product.category === category;
+    const inMainCategory = mainCategory === "all" || product.mainCategory === mainCategory;
+    const inSubcategory = subcategory === "all" || product.subcategory === subcategory;
     const productWords = product.name.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
     const matchesSearch = searchTokens.every((token) => productWords.some((word) => word.startsWith(token)));
-    return inCategory && matchesSearch;
+    return inCategory && inMainCategory && inSubcategory && matchesSearch;
   });
 
   if (sortBy === "name-asc") {
@@ -73,7 +93,7 @@ export default async function JewelleryPage({ searchParams }: JewelleryPageProps
     <main className={styles.page}>
       <div className={styles.announcement}>
         <span>CRAFTING TIMELESS ELEGANCE</span>
-        <span>DEMO CATALOGUE · ILLUSTRATIVE SAMPLES</span>
+        <span>{catalogueDataStatus === "demo" ? "DEMO CATALOGUE · ILLUSTRATIVE SAMPLES" : catalogueDataStatus === "mixed" ? "CLIENT CATALOGUE · DEMO SAMPLES MARKED" : "RAJAT GEMS AND JEWELLERIES"}</span>
       </div>
 
       <header className={styles.header}>
@@ -103,7 +123,11 @@ export default async function JewelleryPage({ searchParams }: JewelleryPageProps
           <p className={styles.eyebrow}><span aria-hidden="true" /> THE RAJAT COLLECTION</p>
           <h1 id="catalogue-title">Jewellery for <i>every you.</i></h1>
           <p className={styles.introCopy}>
-            Explore pieces for the moments you want to keep close. This catalogue is a design preview with illustrative sample products and imagery.
+            {catalogueDataStatus === "demo"
+              ? "Explore pieces for the moments you want to keep close. This catalogue is a design preview with illustrative sample products and imagery."
+              : catalogueDataStatus === "mixed"
+                ? "Explore client-approved products alongside clearly marked illustrative samples. Product details and images are identified in the catalogue."
+                : "Explore client-approved jewellery pieces for the moments you want to keep close."}
           </p>
           <div className={styles.introFoot}>
             <span>Discover by category</span>
@@ -121,7 +145,7 @@ export default async function JewelleryPage({ searchParams }: JewelleryPageProps
             </div>
             <p className={styles.demoNote}>
               <span className={styles.demoDot} aria-hidden="true" />
-              {catalogueDataStatus === "demo" ? "Demo product data" : "Product catalogue"}
+              {catalogueDataStatus === "demo" ? "Demo product data" : catalogueDataStatus === "mixed" ? "Demo and client products" : "Product catalogue"}
             </p>
           </div>
 
@@ -134,13 +158,13 @@ export default async function JewelleryPage({ searchParams }: JewelleryPageProps
               </span>
             </label>
 
-            <label className={styles.selectField}>
-              <span>Category</span>
-              <select name="category" defaultValue={category}>
-                <option value="all">All jewellery</option>
-                {jewelleryCategories.map((item) => <option value={item.slug} key={item.slug}>{item.name}</option>)}
-              </select>
-            </label>
+            <CategorySelects
+              key={`${mainCategory}:${subcategory}`}
+              mainCategory={mainCategory}
+              subcategory={subcategory}
+            />
+
+            {category !== "all" && <input type="hidden" name="category" value={category} />}
 
             <label className={styles.selectField}>
               <span>Sort by</span>
@@ -154,9 +178,9 @@ export default async function JewelleryPage({ searchParams }: JewelleryPageProps
 
           <div className={styles.resultsBar}>
             <p role="status" aria-live="polite">
-              {displayedProductCount} {displayedProductCount === 1 ? "piece" : "pieces"} in this demo catalogue
+              {displayedProductCount} {displayedProductCount === 1 ? "piece" : "pieces"} in {catalogueDataStatus === "demo" ? "this demo catalogue" : "this catalogue"}
             </p>
-            {(category !== "all" || searchQuery || sortBy !== "featured") && <Link className={styles.clearLink} href="/jewellery">Clear filters</Link>}
+            {(category !== "all" || mainCategory !== "all" || subcategory !== "all" || searchQuery || sortBy !== "featured") && <Link className={styles.clearLink} href="/jewellery">Clear filters</Link>}
           </div>
 
           {displayedProductCount > 0 ? (
@@ -170,7 +194,7 @@ export default async function JewelleryPage({ searchParams }: JewelleryPageProps
                         <div
                           className={styles.productImage}
                           role="img"
-                          aria-label={`${product.name} sample image`}
+                          aria-label={`${product.name}${product.isDemo ? " demo sample" : ""} image`}
                           style={{ backgroundImage: `url("${product.image}")` }}
                         />
                         {product.isDemo && <span className={styles.sampleBadge}>Demo sample</span>}
@@ -193,13 +217,21 @@ export default async function JewelleryPage({ searchParams }: JewelleryPageProps
               <div className={styles.emptyIcon} aria-hidden="true"><Search size={20} strokeWidth={1.4} /></div>
               <p className={styles.eyebrow}>A QUIETER SEARCH</p>
               <h3>No pieces found</h3>
-              <p>Try a different product name or choose another category to continue exploring.</p>
+              <p>
+                {mainCategory !== "all" || subcategory !== "all"
+                  ? "No products have verified assignments for this main category and subcategory yet. Try another selection or clear the filters."
+                  : "Try a different product name or choose another piece type to continue exploring."}
+              </p>
               <Link className={styles.resetButton} href="/jewellery">View all pieces <ArrowRight size={15} aria-hidden="true" /></Link>
             </div>
           )}
 
           <p className={styles.catalogueDisclaimer}>
-            Sample products and imagery are for catalogue preview only. Product details and pricing remain to be confirmed.
+            {catalogueDataStatus === "demo"
+              ? "Sample products and imagery are for catalogue preview only. Product details and pricing remain to be confirmed."
+              : catalogueDataStatus === "mixed"
+                ? "Products marked “Demo sample” and their imagery are illustrative only. Other product details have been supplied for the client catalogue."
+                : "Product details have been supplied for the client catalogue. Prices remain on request."}
           </p>
         </section>
       </div>

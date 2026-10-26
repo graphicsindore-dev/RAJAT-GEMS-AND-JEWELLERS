@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
-import { demoProducts, getCategoryName } from "@/lib/catalogue/products";
+import { catalogueDataStatus, demoProducts, getCategoryName } from "@/lib/catalogue/products";
+import AddToCartButton from "./add-to-cart-button";
 import styles from "./product.module.css";
 
 type ProductPageProps = {
@@ -24,7 +25,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
   return {
     title: `${product.name} | Rajat Gems and Jewelleries`,
-    description: `Demo catalogue entry for ${product.name}. Price on request.`,
+    description: product.isDemo
+      ? `Illustrative demo catalogue entry for ${product.name}. Price on request.`
+      : product.description ?? `${product.name}. Price on request.`,
   };
 }
 
@@ -45,7 +48,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     <main className={styles.page}>
       <div className={styles.announcement}>
         <span>CRAFTING TIMELESS ELEGANCE</span>
-        <span>DEMO CATALOGUE · ILLUSTRATIVE SAMPLES</span>
+        <span>{catalogueDataStatus === "demo" ? "DEMO CATALOGUE · ILLUSTRATIVE SAMPLES" : catalogueDataStatus === "mixed" ? "CLIENT CATALOGUE · DEMO SAMPLES MARKED" : "RAJAT GEMS AND JEWELLERIES"}</span>
       </div>
 
       <header className={styles.header}>
@@ -81,12 +84,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <div
                 className={styles.productImage}
                 role="img"
-                aria-label={`${product.name} demo product image`}
+                aria-label={`${product.name}${product.isDemo ? " demo sample" : ""} product image`}
                 style={{ backgroundImage: `url("${product.image}")` }}
               />
-              <span className={styles.imageBadge}>Demo sample</span>
+              {product.isDemo && <span className={styles.imageBadge}>Demo sample</span>}
             </div>
-            <p className={styles.imageCaption}>Illustrative catalogue image</p>
+            <p className={styles.imageCaption}>{product.isDemo ? "Illustrative catalogue image" : "Product image"}</p>
           </div>
 
           <div className={styles.productInfo}>
@@ -98,23 +101,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
             <p className={styles.price}>Price on request</p>
 
+            <AddToCartButton productId={product.slug} productName={product.name} />
+
             <section className={styles.detailsNote} aria-labelledby="details-heading">
-              <h2 id="details-heading">Product details</h2>
+              <h2 id="details-heading">Make a jewellery enquiry</h2>
               <p>
-                Verified product description and specifications are not available for this demo entry yet.
+                Add this piece to your enquiry bag, then review your selection to prepare a WhatsApp message for our jewellery team. You can review and send it yourself in WhatsApp.
               </p>
             </section>
-
-            <details className={styles.enquiry}>
-              <summary className={styles.enquiryButton}>
-                Enquire about this piece <ArrowRight size={16} aria-hidden="true" />
-              </summary>
-              <div className={styles.enquiryNote}>
-                <p>
-                  Confirmed WhatsApp and email contact details are not available on this site yet. No message has been sent; please use a verified showroom contact channel.
-                </p>
-              </div>
-            </details>
 
             <Link className={styles.backLink} href="/jewellery">
               <ArrowRight size={14} aria-hidden="true" /> Back to Jewellery
@@ -142,9 +136,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       <div
                         className={styles.relatedImage}
                         role="img"
-                        aria-label={`${relatedProduct.name} demo product image`}
+                        aria-label={`${relatedProduct.name}${relatedProduct.isDemo ? " demo sample" : ""} product image`}
                         style={{ backgroundImage: `url("${relatedProduct.image}")` }}
                       />
+                      {relatedProduct.isDemo && <span className={styles.imageBadge}>Demo sample</span>}
                       <span className={styles.relatedArrow} aria-hidden="true"><ArrowUpRight size={16} /></span>
                     </div>
                     <div className={styles.relatedInfo}>

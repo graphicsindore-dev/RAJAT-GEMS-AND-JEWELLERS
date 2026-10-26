@@ -257,7 +257,7 @@
 
 .filters {
   display: grid;
-  grid-template-columns: minmax(220px, 1.4fr) minmax(150px, .8fr) minmax(160px, .85fr) auto;
+  grid-template-columns: minmax(210px, 1.35fr) repeat(3, minmax(130px, .8fr)) auto;
   align-items: end;
   gap: 14px;
   padding: 19px;
@@ -591,6 +591,18 @@
 
   .productGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .searchField {
+    grid-column: span 2;
+  }
+
+  .applyButton {
+    grid-column: 1 / -1;
   }
 
   .footerInner {

@@ -1,39 +1,37 @@
-# Rajat Gems and Jewelleries — Homepage Prototype
+# Rajat Gems & Jewelleries website
 
-A responsive Next.js homepage prototype based on the agreed premium direction:
-ivory, champagne gold, and black, with the client's supplied SVG logo.
+Next.js website for Rajat Gems & Jewelleries (Indore). Ivory, champagne gold and black theme, with the client's SVG logo.
 
-## Run locally
+## Run it
 
-1. Install Node.js (current LTS).
-2. Open a terminal in this folder.
-3. Run `npm install`
-4. Run `npm run dev`
-5. Open `http://localhost:3000`
+You need Node.js (LTS).
 
-## Logo location
+```
+npm install
+npm run dev
+```
 
-The supplied logo is already placed at:
+Then open http://localhost:3000.
 
-`public/images/rajat-logo.svg`
+## Pages
 
-In Next.js, files inside `public` are served from the site root, so it is referenced as:
+- `/` homepage
+- `/jewellery` catalogue with category, search and sort
+- `/products/[slug]` product page
+- `/cart` enquiry bag
+- `/checkout` review page that opens a WhatsApp message with the selected pieces
 
-`/images/rajat-logo.svg`
+There is no payment or online ordering. The "cart" only saves items in the browser (localStorage) and the customer sends the enquiry on WhatsApp. The WhatsApp number is in `lib/cart/whatsapp.ts`.
 
-Replace that file if the client provides a revised SVG. Keep the same filename to avoid changing the code.
+## Where things are
 
-## Prototype status
+- `lib/catalogue/products.ts` - all products and categories
+- `lib/cart/` - cart logic and the WhatsApp message
+- `data/catalogue/` - CSV template and notes for collecting products from the client
+- `public/images/rajat-logo.svg` - logo (replace the file, keep the name)
 
-This is a visual homepage prototype, not a production store. It includes responsive sections and a front-end appointment form interaction. It does NOT yet send bookings, persist products, process payments, or manage real orders. Cart, wishlist, newsletter, and product enquiry controls are placeholders until their backend is implemented.
+## Still to do
 
-Product photos currently use remote Unsplash image URLs as illustrative placeholders. Replace them with licensed/client-owned product photography before launch. Text about trust, history, certifications, gold rates, pricing, and policies must be confirmed by the client before publication.
-
-## Planned next steps
-
-1. Approve homepage layout and visual direction.
-2. Replace placeholder images and copy with verified client assets.
-3. Implement product/category pages and database.
-4. Implement admin permissions and catalogue management.
-5. Connect secure checkout/payment verification.
-6. Connect appointment availability, booking persistence, and notifications.
+- The products and images in the catalogue are demo samples (Unsplash). Replace them with the client's real products and photos before launch.
+- Booking form, wishlist and newsletter are not connected to anything yet. They only show a message.
+- Confirm all text (history, purity, policies, shipping and returns) with the client before publishing.

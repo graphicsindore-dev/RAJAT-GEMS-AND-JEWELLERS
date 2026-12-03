@@ -5,11 +5,18 @@ export type CartItem = Readonly<{
   quantity: number;
 }>;
 
+// Cart lives in the browser (localStorage), there is no server or login.
+// Only productId + quantity is saved, the product details come from products.ts.
 const storageKey = "rajat-gems-enquiry-cart";
+// localStorage does not fire "storage" in the same tab, so we send our own event
+// after every change. The header badge and cart page listen to it.
 export const cartChangedEvent = "rajat-gems-cart-changed";
 const maximumQuantity = 99;
+// Used to drop ids that no longer exist in the catalogue (old/edited cart data).
 const knownProductIds = new Set(demoProducts.map((product) => product.slug));
 
+// Clean whatever is stored before using it: skips broken entries and merges
+// duplicate products into one line. Returns [] if the data is not an array.
 function normalizeCart(value: unknown): CartItem[] {
   if (!Array.isArray(value)) return [];
 
@@ -36,6 +43,7 @@ function normalizeCart(value: unknown): CartItem[] {
 }
 
 export function readCartItems(): CartItem[] {
+  // Next renders on the server first, where window does not exist
   if (typeof window === "undefined") return [];
 
   try {
@@ -46,6 +54,7 @@ export function readCartItems(): CartItem[] {
   }
 }
 
+// Returns false if saving failed (for example private mode or storage full).
 function writeCartItems(items: readonly CartItem[]): boolean {
   if (typeof window === "undefined") return false;
 

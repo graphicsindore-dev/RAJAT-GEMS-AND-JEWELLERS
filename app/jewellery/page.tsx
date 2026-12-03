@@ -49,6 +49,8 @@ function isSortOption(value: string): value is SortOption {
 }
 
 export default async function JewelleryPage({ searchParams }: JewelleryPageProps) {
+  // Filters, search and sort all come from the URL (?mainCategory=gold&q=ring&sort=name-asc),
+  // so this page is rendered on the server and links can be shared.
   const params = await searchParams;
   const categoryParam = firstValue(params.category);
   const requestedLegacyCategory: JewelleryCategorySlug | "all" =
@@ -68,6 +70,8 @@ export default async function JewelleryPage({ searchParams }: JewelleryPageProps
   const sortParam = firstValue(params.sort);
   const sortBy = isSortOption(sortParam) ? sortParam : "featured";
 
+  // Search: every word typed must match the start of some word in the product name.
+  // "dia stu" finds "Petal Diamond Studs".
   const searchTokens = searchQuery.toLowerCase().split(/\s+/).filter(Boolean);
   const displayedProducts = demoProducts.filter((product) => {
     const inCategory = category === "all" || product.category === category;
@@ -78,6 +82,7 @@ export default async function JewelleryPage({ searchParams }: JewelleryPageProps
     return inCategory && inMainCategory && inSubcategory && matchesSearch;
   });
 
+  // "featured" keeps the order from products.ts
   if (sortBy === "name-asc") {
     displayedProducts.sort((a, b) => a.name.localeCompare(b.name));
   } else if (sortBy === "name-desc") {

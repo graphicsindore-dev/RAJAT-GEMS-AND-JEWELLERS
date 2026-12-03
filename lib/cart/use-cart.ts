@@ -10,6 +10,9 @@ import {
   type CartItem,
 } from "./storage";
 
+// Hook used by the header, cart page and checkout page.
+// Items are read inside useEffect (not during render) so the server HTML and
+// the first client render match. isReady tells the page it can stop showing "Loading".
 export function useCart() {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isReady, setIsReady] = useState(false);
@@ -21,6 +24,7 @@ export function useCart() {
     };
 
     syncCart();
+    // same-tab changes (our event) and changes from another browser tab ("storage")
     window.addEventListener(cartChangedEvent, syncCart);
     window.addEventListener("storage", syncCart);
 

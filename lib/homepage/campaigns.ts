@@ -1,21 +1,21 @@
 // Replace these sample campaign image slots without changing the carousel.
 export const homepageCampaigns = [
   {
-    id: "campaign-image-01",
+    id: "gold-campaign-sample",
     image: "/images/hero/hero-gold-desktop.webp",
-    position: "9% center",
-    theme: "heroGold",
+    alt: "Illustrative gold jewellery campaign image; not Rajat inventory.",
+    position: "center",
   },
   {
-    id: "campaign-image-02",
+    id: "diamond-campaign-sample",
     image: "/images/hero/hero-diamond-desktop.webp",
-    position: "9% center",
-    theme: "heroDiamond",
+    alt: "Illustrative diamond jewellery campaign image; not Rajat inventory.",
+    position: "center",
   },
   {
-    id: "campaign-image-03",
+    id: "bridal-campaign-sample",
     image: "/images/hero/hero-bridal-desktop.webp",
-    position: "9% center",
-    theme: "heroBridal",
+    alt: "Illustrative bridal jewellery campaign image; not Rajat inventory.",
+    position: "center",
   },
 ] as const;

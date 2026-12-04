@@ -9,6 +9,7 @@ type SampleImageProps = {
   className?: string;
   objectPosition?: string;
   loading?: "eager" | "lazy";
+  ariaHidden?: boolean;
 };
 
 export default function SampleImage({
@@ -17,11 +18,12 @@ export default function SampleImage({
   className,
   objectPosition = "center",
   loading = "lazy",
+  ariaHidden = false,
 }: SampleImageProps) {
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className={[styles.frame, className].filter(Boolean).join(" ")}>
+    <div className={[styles.frame, className].filter(Boolean).join(" ")} aria-hidden={ariaHidden || undefined}>
       {failed ? (
         <div className={styles.fallback} role="img" aria-label={alt + " Image unavailable; replacement pending."}>
           <span>Image pending</span>

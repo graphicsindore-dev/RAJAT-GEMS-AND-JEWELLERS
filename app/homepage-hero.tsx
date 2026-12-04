@@ -1,67 +1,67 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import SampleImage from "@/app/components/sample-image";
 import { homepageCampaigns } from "@/lib/homepage/campaigns";
 import styles from "./home.module.css";
 
 export default function HomepageHero() {
   const [activeSlide, setActiveSlide] = useState(0);
-  const slide = homepageCampaigns[activeSlide];
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
-  const showSlide = (index: number) => {
-    setActiveSlide((index + homepageCampaigns.length) % homepageCampaigns.length);
-  };
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReducedMotion(preference.matches);
+    updatePreference();
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
+    if (paused || reducedMotion) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        setActiveSlide((current) => (current + 1) % homepageCampaigns.length);
+      }
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [paused, reducedMotion]);
 
   return (
     <section
-      className={styles.hero + " " + styles[slide.theme]}
-      aria-label="Jewellery catalogue preview"
+      className={styles.hero}
+      aria-label="Sample jewellery campaign photography"
       aria-roledescription="carousel"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
+      }}
     >
-      <SampleImage
-        key={slide.id}
-        className={styles.heroImage}
-        src={slide.image}
-        alt="Illustrative jewellery campaign artwork, not confirmed Rajat inventory."
-        objectPosition={slide.position}
-        loading="eager"
-      />
-      <div className={styles.heroShade} aria-hidden="true" />
-      <div className={styles.heroContent}>
-        <p className={styles.heroEyebrow}>THE JEWELLERY COLLECTION</p>
-        <h1>Jewellery to <i>explore.</i></h1>
-        <Link href="#collection" className={styles.heroLink}>
-          Browse the collection <ArrowRight size={16} aria-hidden="true" />
-        </Link>
+      {homepageCampaigns.map((slide, index) => (
+        <SampleImage
+          key={slide.id}
+          className={index === activeSlide ? styles.heroSlideActive : styles.heroSlide}
+          src={slide.image}
+          alt={slide.alt}
+          objectPosition={slide.position}
+          loading={index === 0 ? "eager" : "lazy"}
+          ariaHidden={index !== activeSlide}
+        />
+      ))}
+      <div className={styles.heroIndicators} role="group" aria-label="Choose a campaign image">
+        {homepageCampaigns.map((slide, index) => (
+          <button
+            key={slide.id}
+            type="button"
+            aria-label={"Show campaign image " + (index + 1)}
+            aria-pressed={activeSlide === index}
+            onClick={() => setActiveSlide(index)}
+          />
+        ))}
       </div>
-
-      <span className={styles.imageNote}>Sample campaign artwork; not Rajat inventory</span>
-
-      <div className={styles.heroControls}>
-        <button type="button" aria-label="Previous sample image" onClick={() => showSlide(activeSlide - 1)}>
-          <ArrowLeft size={17} aria-hidden="true" />
-        </button>
-        <div className={styles.heroDots} role="group" aria-label="Choose a sample image">
-          {homepageCampaigns.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-label={"Show sample image " + (index + 1)}
-              aria-pressed={activeSlide === index}
-              onClick={() => showSlide(index)}
-            />
-          ))}
-        </div>
-        <button type="button" aria-label="Next sample image" onClick={() => showSlide(activeSlide + 1)}>
-          <ArrowRight size={17} aria-hidden="true" />
-        </button>
-      </div>
-      <span className={styles.slideStatus} aria-live="polite">
-        Sample image {activeSlide + 1} of {homepageCampaigns.length}
-      </span>
     </section>
   );
 }

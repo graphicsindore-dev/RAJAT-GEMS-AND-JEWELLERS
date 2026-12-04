@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
-import SiteNavigation from "@/app/components/site-navigation";
+import SiteHeader from "@/app/components/site-header";
 import { catalogueDataStatus, demoProducts, getCategoryName, jewelleryCategories } from "@/lib/catalogue/products";
 import AddToCartButton from "./add-to-cart-button";
 import styles from "./product.module.css";
@@ -62,24 +61,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
   return (
     <main className={styles.page}>
-      <div className={styles.announcement}>
-        <span>{product.isDemo ? "CATALOGUE PREVIEW | DEMO SAMPLE" : "RAJAT GEMS AND JEWELLERIES"}</span>
-        <span>{catalogueDataStatus === "demo" ? "SAMPLE IMAGES AND DETAILS" : catalogueDataStatus === "mixed" ? "DEMO SAMPLES CLEARLY MARKED" : "RAJAT GEMS AND JEWELLERIES"}</span>
-      </div>
-
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="Rajat Gems and Jewelleries home">
-          <Image
-            className={styles.brandImage}
-            src="/images/rajat-logo.svg"
-            alt="Rajat Gems and Jewelleries"
-            width={600}
-            height={120}
-            priority
-          />
-        </Link>
-        <SiteNavigation />
-      </header>
+      <SiteHeader showAnnouncement={false} />
 
       <div className={styles.content}>
         <nav className={styles.breadcrumbs} aria-label="Breadcrumb">

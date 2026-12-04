@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
-import SiteNavigation from "@/app/components/site-navigation";
+import SiteHeader from "@/app/components/site-header";
 import {
   catalogueMainCategories,
   catalogueDataStatus,
@@ -97,24 +96,7 @@ export default async function JewelleryPage({ searchParams }: JewelleryPageProps
 
   return (
     <main className={styles.page}>
-      <div className={styles.announcement}>
-        <span>CRAFTING TIMELESS ELEGANCE</span>
-        <span>{catalogueDataStatus === "demo" ? "DEMO CATALOGUE · ILLUSTRATIVE SAMPLES" : catalogueDataStatus === "mixed" ? "CLIENT CATALOGUE · DEMO SAMPLES MARKED" : "RAJAT GEMS AND JEWELLERIES"}</span>
-      </div>
-
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="Rajat Gems and Jewelleries home">
-          <Image
-            className={styles.brandImage}
-            src="/images/rajat-logo.svg"
-            alt="Rajat Gems and Jewelleries"
-            width={600}
-            height={120}
-            priority
-          />
-        </Link>
-        <SiteNavigation />
-      </header>
+      <SiteHeader showAnnouncement={false} />
 
       <div className={styles.content}>
         <nav className={styles.breadcrumbs} aria-label="Breadcrumb">

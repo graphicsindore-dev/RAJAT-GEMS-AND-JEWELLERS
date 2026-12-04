@@ -2,13 +2,14 @@
 
 /* colours, fonts */
 :root {
-  --ivory: #f7f3ec;
-  --paper: #fcfaf6;
-  --ink: #1b1916;
-  --muted: #777168;
-  --gold: #c4a15a;
-  --gold-dark: #a47d38;
-  --line: #e7dfd2;
+  --ivory: #faf8f4;
+  --paper: #faf8f4;
+  --ink: #24201e;
+  --muted: #756d65;
+  --gold: #b69a68;
+  --gold-dark: #8b744c;
+  --wine: #702a2d;
+  --line: #e6ded3;
   --serif: 'Playfair Display',Georgia,serif;
   --sans: 'DM Sans',Arial,sans-serif;
 }

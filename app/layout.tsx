@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Rajat Gems and Jewelleries | Jewellery Catalogue",
   description:
     "Browse the Rajat Gems and Jewelleries catalogue and enquire about jewellery through WhatsApp.",
+  icons: { icon: "/images/rajat-logo.svg" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

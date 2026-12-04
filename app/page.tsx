@@ -1,42 +1,60 @@
 import Link from "next/link";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink, MapPin } from "lucide-react";
 import SiteHeader from "@/app/components/site-header";
 import SampleImage from "@/app/components/sample-image";
 import HomepageHero from "./homepage-hero";
-import {
-  catalogueDataStatus,
-  demoProducts,
-  getCategoryName,
-  jewelleryCategories,
-} from "@/lib/catalogue/products";
+import { jewelleryCategories } from "@/lib/catalogue/products";
 import styles from "./home.module.css";
 
-const productCategories = [
-  { name: "Necklaces", slug: "necklaces", image: jewelleryCategories[0].image },
-  { name: "Earrings", slug: "earrings", image: jewelleryCategories[1].image },
-  { name: "Rings", slug: "rings", image: jewelleryCategories[2].image },
-  { name: "Bangles", slug: "bangles", image: jewelleryCategories[3].image },
+const categories = [
+  { name: "Gold", href: "/jewellery?mainCategory=gold", image: "/images/hero/hero-gold-desktop-photo.jpg", alt: "Illustrative gold jewellery campaign image" },
+  { name: "Diamond", href: "/jewellery?mainCategory=diamond", image: "/images/hero/hero-diamond-desktop-photo.jpg", alt: "Illustrative diamond jewellery campaign image" },
+  { name: "Silver", href: "/jewellery?mainCategory=silver", image: jewelleryCategories[1].image, alt: "Illustrative silver jewellery sample image" },
+  { name: "Platinum", href: "/jewellery?q=platinum", image: jewelleryCategories[2].image, alt: "Illustrative jewellery sample image for the platinum search" },
+  { name: "Wedding", href: "/jewellery?q=wedding", image: "/images/hero/hero-bridal-desktop-photo.jpg", alt: "Illustrative bridal jewellery campaign image" },
+  { name: "Gifting", href: "/jewellery?mainCategory=silver&subcategory=gifting-articles", image: jewelleryCategories[3].image, alt: "Illustrative jewellery gifting sample image" },
 ];
 
-const browseLinks = [
-  { name: "Gold", href: "/jewellery?mainCategory=gold" },
-  { name: "Fine Silver", href: "/jewellery?mainCategory=silver" },
-  { name: "Gifting", href: "/jewellery?mainCategory=silver&subcategory=gifting-articles" },
-  { name: "Diamond", href: "/jewellery?mainCategory=diamond" },
-  { name: "Platinum", href: "/jewellery?q=platinum" },
-  { name: "Wedding Collection", href: "/jewellery?q=wedding" },
+const featuredCampaigns = [
+  {
+    name: "Wedding Collection",
+    linkLabel: "Explore wedding filters",
+    href: "/jewellery?q=wedding",
+    image: "/images/hero/hero-bridal-desktop-photo.jpg",
+    alt: "Illustrative bridal jewellery campaign image",
+    size: "large",
+  },
+  {
+    name: "The Gold Edit",
+    linkLabel: "Explore gold filters",
+    href: "/jewellery?mainCategory=gold",
+    image: "/images/hero/hero-gold-desktop-photo.jpg",
+    alt: "Illustrative gold jewellery campaign image",
+    size: "small",
+  },
+  {
+    name: "The Diamond Edit",
+    linkLabel: "Explore diamond filters",
+    href: "/jewellery?mainCategory=diamond",
+    image: "/images/hero/hero-diamond-desktop-photo.jpg",
+    alt: "Illustrative diamond jewellery campaign image",
+    size: "small",
+  },
 ];
 
 const showrooms = [
-  { number: "01", address: "G 35, City Centre, 570 M.G. Road, Indore", map: "https://goo.gl/maps/qKshwjK4ATyezPdg8" },
-  { number: "02", address: "68, Bada Sarafa, Indore", map: "https://goo.gl/maps/dxFfU9cAsceKSYot7" },
+  {
+    number: "01",
+    address: "G 35, City Centre, 570 M.G. Road, Indore",
+    map: "https://goo.gl/maps/qKshwjK4ATyezPdg8",
+  },
+  {
+    number: "02",
+    address: "68, Bada Sarafa, Indore",
+    map: "https://goo.gl/maps/dxFfU9cAsceKSYot7",
+  },
   { number: "03" },
 ];
-
-const sampleProducts = demoProducts.slice(0, 4).map((product) => ({
-  ...product,
-  categoryName: getCategoryName(product.category),
-}));
 
 export default function HomePage() {
   return (
@@ -44,105 +62,164 @@ export default function HomePage() {
       <SiteHeader />
       <HomepageHero />
 
-      <section className={styles.section + " " + styles.categorySection} id="collection" aria-labelledby="category-title">
-        <div className={styles.sectionHeading}>
-          <div><p className={styles.eyebrow}>EXPLORE THE CATALOGUE</p><h2 id="category-title">Shop by <i>category.</i></h2></div>
-          <Link href="/jewellery" className={styles.textLink}>View all jewellery <ArrowRight size={15} aria-hidden="true" /></Link>
+      <section className={styles.categorySection} id="collection" aria-labelledby="category-title">
+        <div className={styles.sectionHeader}>
+          <div>
+            <p className={styles.eyebrow}>THE JEWELLERY COLLECTION</p>
+            <h1 id="category-title">Explore Our <i>Collections</i></h1>
+          </div>
+          <Link href="/jewellery" className={styles.textLink}>View all jewellery <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
-        <p className={styles.sectionNote}>
-          {catalogueDataStatus === "demo"
-            ? "Illustrative sample images. No products shown are confirmed Rajat inventory."
-            : "Sample listings are marked; other entries come from the client catalogue."}
-        </p>
+        <p className={styles.sampleNote}>Illustrative sample photography. Products shown in the catalogue are demo samples, not confirmed Rajat inventory.</p>
         <div className={styles.categoryGrid}>
-          {productCategories.map((item, index) => (
-            <Link href={"/jewellery?category=" + item.slug} className={styles.categoryCard} key={item.slug}>
+          {categories.map((category) => (
+            <Link className={styles.categoryCard} href={category.href} key={category.name}>
               <div className={styles.categoryImage}>
-                <SampleImage src={item.image} alt={item.name + ", illustrative sample image"} />
-                <span className={styles.imageBadge}>Sample image</span>
-                <span className={styles.roundArrow} aria-hidden="true"><ArrowRight size={18} /></span>
+                <SampleImage src={category.image} alt={category.alt + "; not Rajat inventory."} />
+                <span className={styles.sampleTag}>Sample image</span>
+                <span className={styles.categoryArrow} aria-hidden="true"><ArrowRight size={18} /></span>
               </div>
-              <div className={styles.categoryMeta}><h3>{item.name}</h3><span aria-hidden="true">0{index + 1}</span></div>
+              <span className={styles.categoryName}>{category.name}</span>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className={styles.section + " " + styles.collectionsSection} aria-labelledby="collections-title">
-        <p className={styles.eyebrow}>BROWSE COLLECTIONS</p>
-        <h2 id="collections-title">Find your <i>category.</i></h2>
-        <nav className={styles.collectionLinks} aria-label="Browse jewellery collections">
-          {browseLinks.map((item) => <Link href={item.href} key={item.name}>{item.name}<ArrowRight size={14} aria-hidden="true" /></Link>)}
-        </nav>
-      </section>
-
-      <section className={styles.section + " " + styles.productsSection} aria-labelledby="sample-products-title">
-        <div className={styles.sectionHeading}>
-          <div><p className={styles.eyebrow}>DESIGN PREVIEW</p><h2 id="sample-products-title">Sample <i>pieces.</i></h2></div>
-          <Link href="/jewellery" className={styles.textLink}>Open jewellery catalogue <ArrowRight size={15} aria-hidden="true" /></Link>
+      <section className={styles.featuredSection} aria-labelledby="featured-title">
+        <div className={styles.sectionHeader}>
+          <div>
+            <p className={styles.eyebrow}>A CLOSER LOOK</p>
+            <h2 id="featured-title">Featured <i>collections</i></h2>
+          </div>
+          <p className={styles.featuredNote}>Browse catalogue filters. Product availability is not implied.</p>
         </div>
-        <div className={styles.productGrid}>
-          {sampleProducts.map((item) => (
-            <article className={styles.productCard} key={item.slug}>
-              <Link href={"/products/" + item.slug} className={styles.productLink} aria-label={item.name + ", demo sample. View details"}>
-                <div className={styles.productImage}>
-                  <SampleImage src={item.image} alt={item.name + ", illustrative demo sample image"} />
-                  <span className={styles.productTag}>DEMO SAMPLE</span>
-                </div>
-                <div className={styles.productInfo}>
-                  <div><h3>{item.name}</h3><p>{item.categoryName}</p></div>
-                  <span className={styles.productPrice}>Sample listing</span>
-                </div>
-              </Link>
-            </article>
+        <div className={styles.featuredGrid}>
+          {featuredCampaigns.map((campaign) => (
+            <Link
+              href={campaign.href}
+              key={campaign.name}
+              className={campaign.size === "large" ? styles.featuredLarge : styles.featuredSmall}
+            >
+              <SampleImage src={campaign.image} alt={campaign.alt + "; not Rajat inventory."} />
+              <span className={styles.featuredSample}>Sample campaign image</span>
+              <span className={styles.featuredCopy}>
+                <span className={styles.featuredTitle}>{campaign.name}</span>
+                <span className={styles.featuredLink}>{campaign.linkLabel}<ArrowRight size={15} aria-hidden="true" /></span>
+              </span>
+            </Link>
           ))}
         </div>
-        <p className={styles.catalogueNote}>Product names and photos are illustrative only, not confirmed Rajat inventory.</p>
       </section>
 
-      <section className={styles.storySection + " " + styles.section} id="story" aria-labelledby="story-title">
-        <div className={styles.storyMark} aria-hidden="true">R</div>
+      <section className={styles.storySection} id="story" aria-labelledby="story-title">
+        <div className={styles.storyImage}>
+          <SampleImage
+            src="/images/hero/hero-gold-desktop-photo.jpg"
+            alt="Illustrative jewellery campaign image, not a Rajat workshop or inventory photograph."
+          />
+          <span className={styles.sampleTag}>Illustrative sample photo</span>
+        </div>
         <div className={styles.storyCopy}>
-          <p className={styles.eyebrow}>ABOUT THE BRAND</p>
-          <h2 id="story-title">Our <i>story.</i></h2>
-          <p className={styles.pendingNote}>Brand history and story details pending client confirmation.</p>
+          <p className={styles.eyebrow}>OUR LEGACY</p>
+          <h2 id="story-title">A Tradition of Trust &amp; Craftsmanship</h2>
+          <p className={styles.pendingCopy}>Rajat’s brand history and craftsmanship story are pending confirmation. We will add the client-approved details here.</p>
+          <Link className={styles.textLink} href="mailto:rajatgroup@gmail.com?subject=Rajat%20Gems%20brand%20story">
+            Discover Our Story <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
-      <section className={styles.qualitySection + " " + styles.section} aria-labelledby="quality-title">
-        <div><p className={styles.eyebrow}>PRODUCT INFORMATION</p><h2 id="quality-title">Details, <i>clearly stated.</i></h2></div>
-        <p>Purity, gemstone, weight, size and hallmark details are shown only after the client confirms them for each product.</p>
+      <section className={styles.hallmarkSection} id="hallmarking" aria-labelledby="hallmark-title">
+        <div className={styles.hallmarkVisual} role="img" aria-label="Close-up hallmark photograph pending from the client.">
+          <span>Hallmark close-up</span>
+          <strong>Client photo pending</strong>
+        </div>
+        <div className={styles.hallmarkCopy}>
+          <p className={styles.eyebrow}>A CUSTOMER GUIDE</p>
+          <h2 id="hallmark-title">Understanding jewellery <i>hallmarking</i></h2>
+          <p className={styles.hallmarkIntro}>General BIS hallmark information for customers. Rajat product-specific hallmark and purity details have not been confirmed.</p>
+          <ul className={styles.hallmarkFacts}>
+            <li><strong>BIS mark</strong><span>One of the identifiers on a hallmarked article.</span></li>
+            <li><strong>Purity</strong><span>Shown as caratage and fineness.</span></li>
+            <li><strong>HUID</strong><span>A six-character alphanumeric code that can be checked with Verify HUID in the BIS Care app.</span></li>
+          </ul>
+          <a className={styles.textLink} href="https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq/?lang=en" target="_blank" rel="noopener noreferrer">
+            Know more at BIS <ExternalLink size={14} aria-hidden="true" />
+          </a>
+          <a className={styles.bisAppLink} href="https://www.bis.gov.in/bis-apps/?lang=en" target="_blank" rel="noopener noreferrer">
+            BIS Care app information <ExternalLink size={13} aria-hidden="true" />
+          </a>
+        </div>
       </section>
 
-      <section className={styles.visitSection + " " + styles.section} id="visit" aria-labelledby="visit-title">
-        <div className={styles.sectionHeading}>
-          <div><p className={styles.eyebrow}>MAKE A VISIT</p><h2 id="visit-title">Visit Our <i>Showroom.</i></h2></div>
-          <p className={styles.visitIntro}>Shop names and complete location details are pending client confirmation.</p>
+      <section className={styles.visitSection} id="visit" aria-labelledby="visit-title">
+        <div className={styles.visitHeading}>
+          <p className={styles.eyebrow}>MAKE A VISIT</p>
+          <h2 id="visit-title">Experience Rajat, <i>in person.</i></h2>
+          <p>Visit names, complete addresses and map destinations need confirmation from the client.</p>
         </div>
-        <div className={styles.showroomGrid}>
-          {showrooms.map((shop) => (
-            <article className={styles.showroomCard} key={shop.number}>
-              <p className={styles.locationNumber}>SHOP {shop.number}</p>
-              <h3>Shop name pending</h3>
-              <dl>
-                <div><dt>Address</dt><dd>{shop.address ? <>{shop.address}<span className={styles.pendingInline}>Pending client confirmation.</span></> : "Full address pending client confirmation."}</dd></div>
-                <div><dt>Google Maps</dt><dd>{shop.map
-                  ? <a href={shop.map} target="_blank" rel="noopener noreferrer">Open existing map link; destination needs verification <ExternalLink size={13} aria-hidden="true" /></a>
-                  : "Map link pending client confirmation."}</dd></div>
-              </dl>
-            </article>
-          ))}
+        <div className={styles.visitLayout}>
+          <div className={styles.showroomPending} role="img" aria-label="Showroom interior photograph pending from the client.">
+            <MapPin size={28} strokeWidth={1.3} aria-hidden="true" />
+            <span>Showroom photography</span>
+            <strong>Pending client asset</strong>
+          </div>
+          <div className={styles.showroomList}>
+            {showrooms.map((shop) => (
+              <article className={styles.showroom} key={shop.number}>
+                <span className={styles.shopNumber}>SHOP {shop.number}</span>
+                <div>
+                  <h3>Shop name pending confirmation</h3>
+                  <p>{shop.address ?? "Full address pending client confirmation."}</p>
+                  {shop.map ? (
+                    <a href={shop.map} target="_blank" rel="noopener noreferrer">
+                      Existing Google Maps link · destination unverified <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                  ) : <span className={styles.pendingMap}>Google Maps link pending client confirmation</span>}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-        <p className={styles.contactLine}>For catalogue enquiries, <a href="https://wa.me/919926357777" target="_blank" rel="noopener noreferrer">message the Rajat team on WhatsApp <ExternalLink size={13} aria-hidden="true" /></a>.</p>
+        <div className={styles.contactStrip}>
+          <span>Questions before your visit?</span>
+          <a href="https://wa.me/919926357777" target="_blank" rel="noopener noreferrer">WhatsApp +91 9926357777 <ExternalLink size={14} aria-hidden="true" /></a>
+          <a href="mailto:rajatgroup@gmail.com">rajatgroup@gmail.com</a>
+        </div>
       </section>
 
       <footer className={styles.footer}>
-        <div className={styles.footerTop}>
-          <div className={styles.footerBrand}><img src="/images/rajat-logo.svg" alt="Rajat Gems and Jewelleries" /></div>
-          <div><h4>EXPLORE</h4><Link href="/jewellery">Jewellery catalogue</Link><a href="#story">Our Story</a><a href="#visit">Visit Our Showroom</a></div>
-          <div><h4>CONTACT</h4><a href="https://wa.me/919926357777" target="_blank" rel="noopener noreferrer">WhatsApp: +91 9926357777</a><a href="mailto:rajatgroup@gmail.com">rajatgroup@gmail.com</a></div>
+        <div className={styles.footerMain}>
+          <div className={styles.footerBrand}>
+            <Link href="/" aria-label="Rajat Gems and Jewelleries home"><img src="/images/rajat-logo.svg" alt="Rajat Gems and Jewelleries" /></Link>
+            <p>Jewellery catalogue &amp; enquiries</p>
+          </div>
+          <div className={styles.footerColumn}>
+            <h3>Explore jewellery</h3>
+            <Link href="/jewellery">All jewellery</Link>
+            <Link href="/jewellery?mainCategory=gold">Gold</Link>
+            <Link href="/jewellery?mainCategory=silver">Fine Silver</Link>
+            <Link href="/jewellery?mainCategory=diamond">Diamond</Link>
+            <Link href="/jewellery?q=platinum">Platinum</Link>
+          </div>
+          <div className={styles.footerColumn}>
+            <h3>About Rajat</h3>
+            <Link href="/#story">Our Story</Link>
+            <Link href="/#hallmarking">Hallmarking guide</Link>
+            <Link href="/#visit">Visit our showroom</Link>
+            <span>Privacy policy pending</span>
+            <span>Terms and conditions pending</span>
+          </div>
+          <div className={styles.footerColumn}>
+            <h3>Contact</h3>
+            <a href="https://wa.me/919926357777" target="_blank" rel="noopener noreferrer">WhatsApp: +91 9926357777</a>
+            <a href="mailto:rajatgroup@gmail.com">rajatgroup@gmail.com</a>
+          </div>
         </div>
-        <div className={styles.footerBottom}><span>Rajat Gems and Jewelleries</span><span>PRODUCT SAMPLES ARE FOR DESIGN PREVIEW ONLY.</span></div>
+        <div className={styles.footerBottom}>
+          <span>© 2026 Rajat Gems and Jewelleries</span>
+          <span>Photography and catalogue listings are samples, not confirmed Rajat inventory.</span>
+        </div>
       </footer>
     </main>
   );

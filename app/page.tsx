@@ -45,15 +45,22 @@ const featuredCampaigns = [
 const showrooms = [
   {
     number: "01",
-    address: "G 35, City Centre, 570 M.G. Road, Indore",
-    map: "https://goo.gl/maps/qKshwjK4ATyezPdg8",
+    name: "MG Road (South Tukoganj)",
+    address: "PVCF+HJ9, Sanghi Colony, South Tukoganj, Indore, MP 452003",
+    map: "https://maps.app.goo.gl/XEAfm7LoGaEv3GQL7",
   },
   {
     number: "02",
-    address: "68, Bada Sarafa, Indore",
-    map: "https://goo.gl/maps/dxFfU9cAsceKSYot7",
+    name: "Vijay Nagar (Scheme No 74)",
+    address: "AD313, Co Gandharva Guru Chauhan Marg, Scheme No. 74, Vijay Nagar, Indore, MP 452010",
+    map: "https://maps.app.goo.gl/uxFuGQcG6RUNWb95A",
   },
-  { number: "03" },
+  {
+    number: "03",
+    name: "Bada Sarafa",
+    address: "66, Bada Sarafa, Sarafa Bazar, Indore, MP 452002",
+    map: "https://maps.app.goo.gl/vEUQq6z5XfikYRK2A",
+  },
 ];
 
 export default function HomePage() {
@@ -169,8 +176,8 @@ export default function HomePage() {
               <article className={styles.showroom} key={shop.number}>
                 <span className={styles.shopNumber}>SHOP {shop.number}</span>
                 <div>
-                  <h3>Shop name pending confirmation</h3>
-                  <p>{shop.address ?? "Full address pending client confirmation."}</p>
+                  <h3>{shop.name}</h3>
+                  <p>{shop.address}</p>
                   {shop.map ? (
                     <a href={shop.map} target="_blank" rel="noopener noreferrer">
                       Existing Google Maps link · destination unverified <ExternalLink size={14} aria-hidden="true" />

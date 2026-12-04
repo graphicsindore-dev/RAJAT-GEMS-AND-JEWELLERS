@@ -67,7 +67,10 @@ export type CatalogueProduct = Readonly<{
   material?: string;
   purity?: string;
   weight?: string;
+  size?: string;
   stoneDetails?: string;
+  /** Client-confirmed hallmarking information, kept as supplied text. */
+  hallmarkingDetails?: string;
   /** Other client-confirmed specifications, recorded as supplied text. */
   additionalSpecifications?: string;
   price?: number | null;

@@ -33,5 +33,6 @@ There is no payment or online ordering. The "cart" only saves items in the brows
 ## Still to do
 
 - The products and images in the catalogue are demo samples (Unsplash). Replace them with the client's real products and photos before launch.
-- Booking form, wishlist and newsletter are not connected to anything yet. They only show a message.
-- Confirm all text (history, purity, policies, shipping and returns) with the client before publishing.
+- Confirm the brand story and each showroom's name, full address and Google Maps destination with the client before publishing.
+- Add weight, size and hallmarking information only when the client confirms it for a specific product. Do not infer missing values from sample images.
+- Confirm all remaining text (purity, policies, shipping and returns) with the client before publishing.

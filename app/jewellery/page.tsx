@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
+import SiteNavigation from "@/app/components/site-navigation";
 import {
   catalogueMainCategories,
   catalogueDataStatus,
@@ -112,11 +113,7 @@ export default async function JewelleryPage({ searchParams }: JewelleryPageProps
             priority
           />
         </Link>
-        <nav className={styles.navigation} aria-label="Main navigation">
-          <Link href="/">Home</Link>
-          <Link href="/jewellery" aria-current="page">Jewellery</Link>
-          <Link href="/#story">Our story</Link>
-        </nav>
+        <SiteNavigation />
       </header>
 
       <div className={styles.content}>

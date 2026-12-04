@@ -17,7 +17,7 @@ Leave a field empty if the client hasn't confirmed it. Don't guess from the phot
 
 - `main_category`: `gold`, `diamond`, `silver`, `gemstone`, `artifacts` or `coins`
 - `subcategory`: must match one of the subcategories listed under that main category in `lib/catalogue/products.ts`. Gemstone has none yet.
-- `description`, `material`, `purity`, `weight`, `stone_details`, `additional_specifications` (plain text, e.g. `Length: 18 in; Finish: matte`)
+- `description`, `material`, `purity`, `weight`, `size`, `stone_details`, `hallmarking_details`, `additional_specifications` (plain text, e.g. `Length: 18 in; Finish: matte`)
 - `price`: number only, no currency symbol
 
 The site currently shows "Price on request" for everything, so use `on-request` for `price_visibility`. `show` and `hidden` will only work after the product pages are updated.

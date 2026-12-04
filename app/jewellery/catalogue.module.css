@@ -27,6 +27,7 @@
   gap: 28px;
   background: var(--paper, #fcfaf6);
   border-bottom: 1px solid rgba(40, 30, 20, .07);
+  position: relative;
 }
 
 .brand {
@@ -40,46 +41,6 @@
   display: block;
   width: 100%;
   height: auto;
-}
-
-.navigation {
-  display: flex;
-  align-items: center;
-  gap: 34px;
-  font-size: 11px;
-  letter-spacing: .06em;
-}
-
-.navigation a {
-  position: relative;
-  padding: 10px 0;
-  color: var(--ink, #1b1916);
-  text-decoration: none;
-  transition: color .2s ease;
-}
-
-.navigation a::after {
-  position: absolute;
-  right: 0;
-  bottom: 4px;
-  left: 0;
-  height: 1px;
-  background: var(--gold, #c4a15a);
-  content: "";
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .2s ease;
-}
-
-.navigation a:hover,
-.navigation a[aria-current="page"] {
-  color: var(--gold-dark, #a47d38);
-}
-
-.navigation a:hover::after,
-.navigation a[aria-current="page"]::after,
-.navigation a:focus-visible::after {
-  transform: scaleX(1);
 }
 
 .content {
@@ -351,7 +312,6 @@
 .applyButton:focus-visible,
 .resetButton:focus-visible,
 .productLink:focus-visible,
-.navigation a:focus-visible,
 .brand:focus-visible,
 .breadcrumbs a:focus-visible,
 .clearLink:focus-visible,
@@ -629,11 +589,6 @@
     width: 145px;
   }
 
-  .navigation {
-    gap: 14px;
-    font-size: 9px;
-  }
-
   .content {
     padding-right: 5%;
     padding-left: 5%;
@@ -728,13 +683,6 @@
 
   .brand {
     width: 132px;
-  }
-
-  .navigation {
-    width: 100%;
-    justify-content: center;
-    border-top: 1px solid var(--line, #e7dfd2);
-    padding-top: 7px;
   }
 
   .breadcrumbs {
@@ -850,7 +798,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .navigation a,
   .applyButton,
   .productImage,
   .imageArrow,

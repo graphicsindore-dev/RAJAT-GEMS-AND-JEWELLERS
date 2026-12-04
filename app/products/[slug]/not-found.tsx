@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import SiteNavigation from "@/app/components/site-navigation";
 import styles from "./product.module.css";
 
 export default function ProductNotFound() {
@@ -22,11 +23,7 @@ export default function ProductNotFound() {
             priority
           />
         </Link>
-        <nav className={styles.navigation} aria-label="Main navigation">
-          <Link href="/">Home</Link>
-          <Link href="/jewellery">Jewellery</Link>
-          <Link href="/#story">Our story</Link>
-        </nav>
+        <SiteNavigation />
       </header>
 
       <section className={styles.notFound}>
